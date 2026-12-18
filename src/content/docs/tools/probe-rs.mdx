@@ -41,7 +41,9 @@ This is great for inspecting a target - where you might not even have knowledge 
 
 `probe-rs serve` starts a remote server on your machine. You can `run`, `attach` to a device, `read` and `write` memory, `list` probes and read device `info` from another machine.
 
-The server communicates over websockets. It is recommended to add your own TLS layer on top of it. You can specify the bind address and port, as well as the list of user credentials in the `probe-rs` configuration file.
+The server communicates over websockets without TLS. Anyone on the network path between the client and the server can read the login and take over the connection. Do not expose the server to an untrusted network directly: put it behind a reverse proxy that adds TLS, and connect with `wss://`. The server listens on all network interfaces by default, so set `address = "127.0.0.1"` when the proxy runs on the same machine.
+
+You can specify the bind address and port, as well as the list of user credentials in the `probe-rs` configuration file.
 
 To connect to a server, use the `--host` and `--token` options: `probe-rs [command] --host ws[s]://<host> --token <token> [additional arguments]`.
 
